@@ -1671,9 +1671,9 @@
         topStalledNegotiating: m.negotiating.sort((a, b) => b.proposedValue - a.proposedValue).slice(0, 8).map(o => ({
           id: o.id, brand: o.brand, campaignId: o.campaignId, owner: o.owner, proposedINR: o.proposedValue, daysInStage: o.daysInStage
         })),
-        confirmedDealsSummary: state.opportunities.filter(o => o.stage === "partner_confirmed").map(o => ({
-          id: o.id, brand: o.brand, industry: o.industry, campaignId: o.campaignId, supportType: o.supportType,
-          valueINR: o.confirmedValue || o.proposedValue, bankCleared: o.bankCleared, owner: o.owner
+        industrySummary: m.indStats,
+        topConfirmedDeals: state.opportunities.filter(o => o.stage === "partner_confirmed").sort((a, b) => (b.confirmedValue || b.proposedValue) - (a.confirmedValue || a.proposedValue)).slice(0, 6).map(o => ({
+          id: o.id, brand: o.brand, industry: o.industry, campaignId: o.campaignId, valueINR: o.confirmedValue || o.proposedValue, bankCleared: o.bankCleared
         })),
         activations: state.activations,
         openTasks: state.tasks.filter(t => t.status !== "Done"),
