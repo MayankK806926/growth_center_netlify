@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFest 2025 · Sponsorship Growth Center (Bengaluru)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 900: '#0F2A4A', 800: '#163A63', 700: '#1E4D82', 50: '#F0F4F8' },
+            amberbrand: { 600: '#D97706', 500: '#F59E0B', 50: '#FFFBEB' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { background-color: #0F2A4A; color: #FFFFFF; }
+    .tab-inactive { color: #475569; }
+    .tab-inactive:hover { background-color: #F1F5F9; color: #0F2A4A; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center shrink-0 font-bold text-sm tracking-tight">GC</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-navy-900 truncate">CampusFest 2025 · Growth Center</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Bengaluru · Challenge B</span>
+          </div>
+          <p class="text-xs text-slate-500 truncate hidden sm:block">Sponsorship Cash Command Center · 6 retry duplicates removed · Latest-state snapshots</p>
+        </div>
+      </div>
+
+      <!-- Primary Nav Tabs -->
+      <nav id="main-tabs" class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+        <button data-tab="overview" class="tab-btn tab-active px-3.5 py-1.5 rounded-md text-xs font-semibold transition">1. Measure</button>
+        <button data-tab="diagnose" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-md text-xs font-semibold transition">2. Diagnose</button>
+        <button data-tab="decisions" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-md text-xs font-semibold transition">3. Decide</button>
+        <button data-tab="execution" class="tab-btn tab-inactive px-3.5 py-1.5 rounded-md text-xs font-semibold transition">4. Execute</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-reset-data" title="Reset to original CampusFest 2025 baseline" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+        <button id="btn-toggle-copilot" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>AI Copilot</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Tabs -->
+    <div class="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-1 overflow-x-auto bg-white">
+      <button data-tab="overview" class="tab-btn tab-active px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap">1. Measure</button>
+      <button data-tab="diagnose" class="tab-btn tab-inactive px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap">2. Diagnose</button>
+      <button data-tab="decisions" class="tab-btn tab-inactive px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap">3. Decide</button>
+      <button data-tab="execution" class="tab-btn tab-inactive px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap">4. Execute</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="max-w-[1600px] w-full mx-auto flex-1 flex relative">
+    <!-- Left / Center Main Dashboard -->
+    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 space-y-6 transition-all">
+
+      <!-- ==================== TAB 1: MEASURE PERFORMANCE ==================== -->
+      <section id="view-overview" class="space-y-6">
+        <!-- KPI Row -->
+        <div id="overview-kpis" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-navy-900">End-to-End Sponsorship Funnel</h2>
+                <p class="text-xs text-slate-500">Distinct populations: Brands → Replies → Qualified → Opps → Confirmed</p>
+              </div>
+              <span id="funnel-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-900"></span>
+            </div>
+            <div class="relative h-72"><canvas id="chart-funnel"></canvas></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-navy-900">Campaign Cash Confirmed vs. Open Pipeline</h2>
+                <p class="text-xs text-slate-500">Reported INR (₹ Lakhs) by originating acquisition campaign</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800">SC01–SC06</span>
+            </div>
+            <div class="relative h-72"><canvas id="chart-campaigns"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Campaign Performance Table -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-navy-900">Campaign-Level KPIs & Budget ROI</h2>
+              <p class="text-xs text-slate-500">Live updates whenever opportunities, budgets, or statuses change in Execution</p>
+            </div>
+            <span class="text-xs text-slate-500">Note: Budgets are strategy allocations; interactions/deals are CampusFest 2025 actuals</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[11px] border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Campaign</th>
+                  <th class="px-4 py-3 font-semibold">Owner</th>
+                  <th class="px-4 py-3 font-semibold text-right">Interactions</th>
+                  <th class="px-4 py-3 font-semibold text-right">Brands</th>
+                  <th class="px-4 py-3 font-semibold text-right">Qualified %</th>
+                  <th class="px-4 py-3 font-semibold text-right">Cash Deals</th>
+                  <th class="px-4 py-3 font-semibold text-right">Confirmed Cash</th>
+                  <th class="px-4 py-3 font-semibold text-right">Budget</th>
+                  <th class="px-4 py-3 font-semibold text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="overview-campaign-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: DIAGNOSE PERFORMANCE ==================== -->
+      <section id="view-diagnose" class="hidden space-y-6">
+        <!-- Dynamic Diagnostic Alert Cards -->
+        <div id="diagnostic-alerts" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Diagnostic Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-navy-900">Confirmed Value by Industry (Cash vs. In-Kind)</h2>
+            <p class="text-xs text-slate-500 mb-3">Personal Care (Beardo ₹2.0L) & Mobility lead average cash deal size</p>
+            <div class="relative h-72"><canvas id="chart-industry"></canvas></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-navy-900">Pipeline Value by Stage (₹ Lakhs)</h2>
+            <p class="text-xs text-slate-500 mb-3">Highlights revenue trapped in open negotiating & proposal stages</p>
+            <div class="relative h-72"><canvas id="chart-stages"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Owner Workload & Stalled Deals -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-navy-900 mb-1">Owner Workload vs. Closures</h2>
+            <p class="text-xs text-slate-500 mb-4">Outreach interactions vs. confirmed cash deals</p>
+            <div id="owner-workload-list" class="space-y-3"></div>
+          </div>
+
+          <div class="xl:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-navy-900">Stalled High-Value Pipeline Watchlist</h2>
+                <p class="text-xs text-slate-500">Open deals in Negotiating / Proposal Sent (winning deals closed in ~10.2d median)</p>
+              </div>
+              <span id="stalled-total-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"></span>
+            </div>
+            <div class="overflow-x-auto max-h-80 overflow-y-auto scrollbar-thin">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 sticky top-0">
+                  <tr>
+                    <th class="px-4 py-2.5">Brand</th>
+                    <th class="px-4 py-2.5">Stage</th>
+                    <th class="px-4 py-2.5">Campaign</th>
+                    <th class="px-4 py-2.5">Owner</th>
+                    <th class="px-4 py-2.5 text-right">Proposed</th>
+                    <th class="px-4 py-2.5 text-right">Age</th>
+                    <th class="px-4 py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="stalled-deals-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SUPPORT DECISIONS ==================== -->
+      <section id="view-decisions" class="hidden space-y-6">
+        <!-- Automated Scale / Change / Stop Engine -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-navy-900">Live Scale / Change / Stop Decision Engine</h2>
+              <p class="text-xs text-slate-500">Auto-evaluates every campaign against live win-rate, qualification, and cash thresholds</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-navy-50 text-navy-900">Click Apply to update campaign & create task</span>
+          </div>
+          <div id="decision-cards-grid" class="p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- What-If Pre-Fest Cash Simulator + ICE-V Matrix -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-navy-900">What-If Pre-Fest Cash Simulator</h2>
+                <p class="text-xs text-slate-500">Test resource shifts to bridge Base (₹23.12L) → Stretch (₹48.30L)</p>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-500">Simulated Pre-Fest Cash</div>
+                <div id="sim-total-cash" class="text-xl font-extrabold text-navy-900">₹48.30L</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span>Warm Partner Intros (SC02) Prospects</span>
+                  <span id="sim-val-sc02" class="font-bold text-navy-900">35</span>
+                </div>
+                <input id="sim-sc02" type="range" min="8" max="50" value="35" class="w-full accent-navy-900 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span>Creator Growth Packs (SC05) Avg Deal (₹L)</span>
+                  <span id="sim-val-sc05" class="font-bold text-navy-900">₹1.30L</span>
+                </div>
+                <input id="sim-sc05" type="range" min="0.8" max="2.0" step="0.05" value="1.30" class="w-full accent-navy-900 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span>Web Inbound (SC04) Prospects</span>
+                  <span id="sim-val-sc04" class="font-bold text-navy-900">40</span>
+                </div>
+                <input id="sim-sc04" type="range" min="15" max="60" value="40" class="w-full accent-navy-900 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span>Pre-Fest Bank Collection Rate (%)</span>
+                  <span id="sim-val-coll" class="font-bold text-amber-700">92%</span>
+                </div>
+                <input id="sim-coll" type="range" min="60" max="100" value="92" class="w-full accent-amber-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 grid grid-cols-3 gap-3 text-center">
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-500">vs. Base (₹23.1L)</div>
+                <div id="sim-vs-base" class="text-sm font-bold text-emerald-700">+₹25.2L</div>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-500">vs. Stretch (₹48.3L)</div>
+                <div id="sim-vs-stretch" class="text-sm font-bold text-navy-900">On Target</div>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-500">Est. Cash Deals</div>
+                <div id="sim-deals" class="text-sm font-bold text-navy-900">39 deals</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-navy-900 mb-1">ICE-V Strategic Bets Ranking</h2>
+            <p class="text-xs text-slate-500 mb-3">35% Cash Impact + 25% Speed + 20% Confidence + 20% Ease</p>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">#1 Warm & Alumni Intro Engine (SC02)</div>
+                  <div class="text-slate-600">85% effort group · ₹5K · +₹8.50L incremental</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold shrink-0">4.80 · SCALE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">#2 Bundled Creator Growth Packs (SC05)</div>
+                  <div class="text-slate-600">Beardo/Mosaic model · ₹15K · +₹7.74L incremental</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold shrink-0">4.35 · SCALE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">#3 Inbound Engine + Bank-Receipt Gate (SC04)</div>
+                  <div class="text-slate-600">No Pay No Print · ₹15K · +₹7.58L incremental</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold shrink-0">4.25 · SCALE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">#4 Time-Boxed LinkedIn / Revival (SC03/06)</div>
+                  <div class="text-slate-600">10-day kill rule · ₹5K · +₹1.36L incremental</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-600 text-white font-bold shrink-0">2.85 · CAP 15%</span>
+              </div>
+              <div class="p-3 rounded-lg bg-rose-50/70 border border-rose-200 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-slate-900">#5 Cold Brand Discovery Email (SC01)</div>
+                  <div class="text-slate-600">507 touches, ₹0 won in 2025 · Reallocate Kabir</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-700 text-white font-bold shrink-0">1.40 · STOP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MANAGE EXECUTION ==================== -->
+      <section id="view-execution" class="hidden space-y-6">
+        <!-- Execution Sub-Header -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <!-- Tasks & Action Items -->
+          <div class="xl:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-navy-900">Execution Tasks & Action Items</h2>
+                <p class="text-xs text-slate-500">Tasks created manually or confirmed via AI Copilot</p>
+              </div>
+              <button id="btn-open-task-modal" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Task
+              </button>
+            </div>
+            <div id="tasks-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto scrollbar-thin"></div>
+          </div>
+
+          <!-- Campaign Budget & Status Controls -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200">
+              <h2 class="text-sm font-bold text-navy-900">Campaign Controls</h2>
+              <p class="text-xs text-slate-500">Edit status, budget & owner (updates analytics live)</p>
+            </div>
+            <div id="campaign-controls-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto scrollbar-thin"></div>
+          </div>
+        </div>
+
+        <!-- Live Opportunity Pipeline Editor -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-navy-900">Live Sponsorship Pipeline & Bank-Receipt Tracker</h2>
+              <p class="text-xs text-slate-500">Change any stage, value, or bank-cleared flag — KPIs, charts & AI Copilot recompute instantly</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-stage" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-700">
+                <option value="all">All Stages</option>
+                <option value="partner_confirmed">Partner Confirmed</option>
+                <option value="negotiating">Negotiating</option>
+                <option value="proposal_sent">Proposal Sent</option>
+                <option value="contacted">Contacted</option>
+                <option value="prospecting">Prospecting</option>
+                <option value="lost">Lost</option>
+              </select>
+              <select id="filter-campaign" class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white text-slate-700">
+                <option value="all">All Campaigns</option>
+                <option value="SC02">SC02 · Warm Intros</option>
+                <option value="SC05">SC05 · Creator Refs</option>
+                <option value="SC04">SC04 · Web Inbound</option>
+                <option value="SC03">SC03 · LinkedIn</option>
+                <option value="SC01">SC01 · Cold Email</option>
+                <option value="SC06">SC06 · Revival</option>
+              </select>
+              <button id="btn-open-opp-modal" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> New Deal
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[420px] overflow-y-auto scrollbar-thin">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200 sticky top-0 z-10">
+                <tr>
+                  <th class="px-4 py-2.5">Brand / Deal</th>
+                  <th class="px-4 py-2.5">Campaign</th>
+                  <th class="px-4 py-2.5">Owner</th>
+                  <th class="px-4 py-2.5">Type</th>
+                  <th class="px-4 py-2.5">Stage</th>
+                  <th class="px-4 py-2.5 text-right">Value (₹)</th>
+                  <th class="px-4 py-2.5 text-center">Bank Cleared</th>
+                </tr>
+              </thead>
+              <tbody id="pipeline-editor-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== EMBEDDED AI GROWTH COPILOT DRAWER ==================== -->
+    <aside id="copilot-panel" class="fixed inset-y-0 right-0 z-40 w-full sm:w-[400px] bg-white border-l border-slate-200 shadow-2xl xl:shadow-none xl:sticky xl:top-16 xl:h-[calc(100vh-4rem)] flex flex-col transition-transform duration-200">
+      <!-- Copilot Header -->
+      <div class="px-4 py-3.5 bg-navy-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold leading-tight">AI Growth Analyst & Copilot</h2>
+            <p id="copilot-mode-label" class="text-[11px] text-slate-300">Local Engine · Add Gemini key for live LLM</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="btn-api-key" title="Configure Gemini API Key" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-amber-300 transition">
+            <span id="api-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span>API Key</span>
+          </button>
+          <button id="btn-close-copilot" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Suggested Analytical Prompts -->
+      <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 shrink-0">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Ask the live data</div>
+        <div id="copilot-chips" class="flex flex-wrap gap-1.5">
+          <button data-prompt="How are we tracking against our targets?" class="chip-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-navy-900 hover:text-navy-900 transition">Targets vs actuals</button>
+          <button data-prompt="Which campaigns should we scale or stop?" class="chip-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-navy-900 hover:text-navy-900 transition">Scale vs stop?</button>
+          <button data-prompt="Where are the biggest bottlenecks?" class="chip-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-navy-900 hover:text-navy-900 transition">Diagnose bottlenecks</button>
+          <button data-prompt="How much cash is actually in the bank?" class="chip-btn px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 hover:border-navy-900 hover:text-navy-900 transition">Bank cash & gaps</button>
+          <button data-prompt="Pause SC01 and create a task to reallocate Kabir" class="chip-btn px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800 hover:bg-amber-100 transition">⚡ Execute: Stop SC01</button>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="copilot-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin text-xs"></div>
+
+      <!-- Chat Input -->
+      <form id="copilot-form" class="p-3 border-t border-slate-200 bg-white flex items-center gap-2 shrink-0">
+        <input id="copilot-input" type="text" placeholder="Ask about funnel, bottlenecks, owners, cash, or actions..." class="flex-1 text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900" autocomplete="off" />
+        <button type="submit" class="px-3 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition shrink-0">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="modal-task" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-navy-900">Create Execution Task</h3>
+        <button data-close-modal="modal-task" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-new-task" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Task Title</label>
+          <input id="task-title" required type="text" placeholder="e.g., Follow up with Evergreen Collective (₹1.35L)" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Owner</label>
+            <select id="task-owner" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option>Riya Kapoor</option>
+              <option>Nisha Rao</option>
+              <option>Meera Iyer</option>
+              <option>Kabir Shah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Campaign</label>
+            <select id="task-campaign" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option value="SC02">SC02 · Warm Intros</option>
+              <option value="SC05">SC05 · Creator Refs</option>
+              <option value="SC04">SC04 · Web Inbound</option>
+              <option value="SC03">SC03 · LinkedIn</option>
+              <option value="SC01">SC01 · Cold Email</option>
+              <option value="SC06">SC06 · Revival</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Priority</label>
+            <select id="task-priority" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Deadline</label>
+            <input id="task-deadline" type="date" value="2025-04-05" class="w-full border border-slate-300 rounded-lg px-2.5 py-2" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-task" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-800">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Opportunity Modal -->
+  <div id="modal-opp" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-navy-900">Add Sponsorship Opportunity</h3>
+        <button data-close-modal="modal-opp" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-new-opp" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Brand Name</label>
+          <input id="opp-brand" required type="text" placeholder="e.g., Zepto Campus / Cred Youth" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Industry</label>
+            <select id="opp-industry" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option>Consumer products</option>
+              <option>Mobility</option>
+              <option>Food and beverage</option>
+              <option>Education</option>
+              <option>Media</option>
+              <option>Personal care</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Campaign</label>
+            <select id="opp-campaign" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option value="SC02">SC02 · Warm Intros</option>
+              <option value="SC05">SC05 · Creator Refs</option>
+              <option value="SC04">SC04 · Web Inbound</option>
+              <option value="SC03">SC03 · LinkedIn</option>
+              <option value="SC01">SC01 · Cold Email</option>
+              <option value="SC06">SC06 · Revival</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Owner</label>
+            <select id="opp-owner" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option>Riya Kapoor</option>
+              <option>Nisha Rao</option>
+              <option>Meera Iyer</option>
+              <option>Kabir Shah</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Support Type</label>
+            <select id="opp-type" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option value="cash">Cash</option>
+              <option value="in_kind">In-Kind</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Initial Stage</label>
+            <select id="opp-stage" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+              <option value="proposal_sent">Proposal Sent</option>
+              <option value="negotiating">Negotiating</option>
+              <option value="partner_confirmed">Partner Confirmed</option>
+              <option value="prospecting">Prospecting</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Deal Value (₹)</label>
+            <input id="opp-value" required type="number" min="10000" step="5000" value="150000" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-opp" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700">Add Deal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Modal -->
+  <div id="modal-api-key" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
+          <h3 class="text-sm font-bold text-navy-900">Connect Google Gemini API</h3>
+        </div>
+        <button data-close-modal="modal-api-key" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Paste your free Google AI Studio API key to power the Growth Copilot with live multi-turn Gemini reasoning over your current dashboard data. Your key stays strictly in your browser's localStorage and is never sent anywhere except Google's Gemini API.
+      </p>
+      <form id="form-api-key" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Gemini API Key</label>
+          <input id="input-gemini-key" type="password" placeholder="AIzaSy..." class="w-full border border-slate-300 rounded-lg px-3 py-2 font-mono text-xs" autocomplete="off" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Model</label>
+          <select id="input-gemini-model" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended · Fast & Free Tier)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="btn-clear-api-key" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 font-medium">Clear Key</button>
+          <div class="flex items-center gap-2">
+            <button type="button" data-close-modal="modal-api-key" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-navy-900 text-white font-semibold hover:bg-navy-800">Save & Connect</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 left-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    const INITIAL_DATA = {"meta": {"eventName": "CampusFest 2025 · Bengaluru Growth Center", "eventDates": "12–13 Apr 2025", "dataWindow": "15 Jan – 20 Apr 2025", "dedupedRows": 6, "totalBrands": 180, "totalContacts": 270, "totalInteractions": 950, "positiveReplyBrands": 74, "meetingHeldBrands": 60, "qualifiedBrands": 60, "targets": {"qualifiedBrandsGoal": 55, "confirmedPartnershipsGoal": 28, "baseCashGoal": 2312000, "stretchCashGoal": 4830000}}, "campaigns": [{"id": "SC01", "name": "Brand Discovery Email", "channel": "email", "objective": "Start conversations with relevant consumer brands", "owner": "Kabir Shah", "status": "Active", "budget": 10000, "interactions": 507, "brandsTouched": 91, "positiveReplies": 14, "meetingsHeld": 7, "qualifiedBrands": 7}, {"id": "SC02", "name": "Warm Partner Introductions", "channel": "introduction", "objective": "Convert trusted introductions into qualified sponsor conversations", "owner": "Riya Kapoor", "status": "Active", "budget": 5000, "interactions": 34, "brandsTouched": 8, "positiveReplies": 8, "meetingsHeld": 8, "qualifiedBrands": 8}, {"id": "SC03", "name": "Brand Leader LinkedIn", "channel": "linkedin", "objective": "Reach partnership decision makers and validate interest", "owner": "Riya Kapoor", "status": "Active", "budget": 8000, "interactions": 161, "brandsTouched": 37, "positiveReplies": 13, "meetingsHeld": 10, "qualifiedBrands": 10}, {"id": "SC04", "name": "Partner Interest Form", "channel": "web_inbound", "objective": "Qualify inbound sponsorship requests", "owner": "Kabir Shah", "status": "Active", "budget": 15000, "interactions": 62, "brandsTouched": 17, "positiveReplies": 14, "meetingsHeld": 13, "qualifiedBrands": 13}, {"id": "SC05", "name": "Creator Network Referrals", "channel": "introduction", "objective": "Find relevant brands through creator relationships", "owner": "Nisha Rao", "status": "Active", "budget": 15000, "interactions": 72, "brandsTouched": 19, "positiveReplies": 17, "meetingsHeld": 15, "qualifiedBrands": 15}, {"id": "SC06", "name": "Past Conversation Revival", "channel": "email", "objective": "Restart dormant sponsor conversations", "owner": "Kabir Shah", "status": "Active", "budget": 5000, "interactions": 114, "brandsTouched": 20, "positiveReplies": 8, "meetingsHeld": 7, "qualifiedBrands": 7}], "opportunities": [{"id": "O001", "name": "Beardo festival partnership", "brand": "Beardo", "industry": "Personal care", "contact": "Aanya Bhat", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 200000, "confirmedValue": 200000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-03", "updatedAt": "2025-03-08", "daysInStage": 34}, {"id": "O002", "name": "Beardo additional sampling activation", "brand": "Beardo", "industry": "Personal care", "contact": "Aanya Bhat", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "lost", "proposedValue": 30000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-24", "updatedAt": "2025-04-03", "daysInStage": 8}, {"id": "O003", "name": "Juniper Foods festival partnership", "brand": "Juniper Foods", "industry": "Food and beverage", "contact": "Anika Bhat", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 120000, "confirmedValue": 120000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-01", "updatedAt": "2025-02-12", "daysInStage": 58}, {"id": "O004", "name": "Mosaic Mobility festival partnership", "brand": "Mosaic Mobility", "industry": "Mobility", "contact": "Diya Bhat", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 150000, "confirmedValue": 150000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-20", "updatedAt": "2025-04-02", "daysInStage": 10}, {"id": "O005", "name": "Harbor Beverages festival partnership", "brand": "Harbor Beverages", "industry": "Food and beverage", "contact": "Kavya Bhat", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "in_kind", "stage": "partner_confirmed", "proposedValue": 100000, "confirmedValue": 100000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-05", "updatedAt": "2025-02-18", "daysInStage": 52}, {"id": "O006", "name": "Cobalt Learning festival partnership", "brand": "Cobalt Learning", "industry": "Education", "contact": "Meera Bhat", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "withdrawn", "proposedValue": 80000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-15", "updatedAt": "2025-03-20", "daysInStage": 22}, {"id": "O007", "name": "Maple Devices festival partnership", "brand": "Maple Devices", "industry": "Consumer products", "contact": "Nisha Bhat", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 90000, "confirmedValue": 90000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-20", "updatedAt": "2025-03-01", "daysInStage": 42}, {"id": "O008", "name": "Aster Pantry festival partnership", "brand": "Aster Pantry", "industry": "Consumer products", "contact": "Rohan Bhat", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 50000, "confirmedValue": 50000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-04", "updatedAt": "2025-02-14", "daysInStage": 56}, {"id": "O009", "name": "Aster Studio festival partnership", "brand": "Aster Studio", "industry": "Media", "contact": "Tara Bhat", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 65000, "confirmedValue": 65000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-07", "updatedAt": "2025-02-17", "daysInStage": 54}, {"id": "O010", "name": "Aster Devices festival partnership", "brand": "Aster Devices", "industry": "Mobility", "contact": "Yash Bhat", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 80000, "confirmedValue": 80000, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-10", "updatedAt": "2025-02-20", "daysInStage": 50}, {"id": "O011", "name": "Aster Active festival partnership", "brand": "Aster Active", "industry": "Food and beverage", "contact": "Aanya Das", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 95000, "confirmedValue": 95000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-13", "updatedAt": "2025-02-23", "daysInStage": 48}, {"id": "O012", "name": "Aster Learning festival partnership", "brand": "Aster Learning", "industry": "Education", "contact": "Anika Das", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 110000, "confirmedValue": 110000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-16", "updatedAt": "2025-02-26", "daysInStage": 44}, {"id": "O013", "name": "Aster Living festival partnership", "brand": "Aster Living", "industry": "Consumer products", "contact": "Diya Das", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 125000, "confirmedValue": 125000, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-19", "updatedAt": "2025-03-01", "daysInStage": 42}, {"id": "O014", "name": "Aster Collective festival partnership", "brand": "Aster Collective", "industry": "Media", "contact": "Kavya Das", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 90000, "confirmedValue": 90000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-22", "updatedAt": "2025-03-04", "daysInStage": 38}, {"id": "O015", "name": "Aster Wellness festival partnership", "brand": "Aster Wellness", "industry": "Mobility", "contact": "Meera Das", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 105000, "confirmedValue": 105000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-25", "updatedAt": "2025-03-07", "daysInStage": 36}, {"id": "O016", "name": "Aster Threads festival partnership", "brand": "Aster Threads", "industry": "Food and beverage", "contact": "Nisha Das", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 50000, "confirmedValue": 50000, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-28", "updatedAt": "2025-03-10", "daysInStage": 32}, {"id": "O017", "name": "Aster Works festival partnership", "brand": "Aster Works", "industry": "Education", "contact": "Rohan Das", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 65000, "confirmedValue": 65000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-03", "updatedAt": "2025-03-13", "daysInStage": 30}, {"id": "O018", "name": "Bramble Pantry festival partnership", "brand": "Bramble Pantry", "industry": "Consumer products", "contact": "Tara Das", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 80000, "confirmedValue": 80000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-06", "updatedAt": "2025-03-16", "daysInStage": 26}, {"id": "O019", "name": "Bramble Studio festival partnership", "brand": "Bramble Studio", "industry": "Media", "contact": "Yash Das", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 95000, "confirmedValue": 95000, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-09", "updatedAt": "2025-03-19", "daysInStage": 24}, {"id": "O020", "name": "Bramble Devices festival partnership", "brand": "Bramble Devices", "industry": "Mobility", "contact": "Aanya Gupta", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 110000, "confirmedValue": 110000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-12", "updatedAt": "2025-03-22", "daysInStage": 20}, {"id": "O021", "name": "Bramble Active festival partnership", "brand": "Bramble Active", "industry": "Food and beverage", "contact": "Anika Gupta", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 125000, "confirmedValue": 125000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-15", "updatedAt": "2025-03-25", "daysInStage": 18}, {"id": "O022", "name": "Bramble Learning festival partnership", "brand": "Bramble Learning", "industry": "Education", "contact": "Diya Gupta", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 90000, "confirmedValue": 90000, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-18", "updatedAt": "2025-03-28", "daysInStage": 14}, {"id": "O023", "name": "Bramble Living festival partnership", "brand": "Bramble Living", "industry": "Consumer products", "contact": "Kavya Gupta", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "cash", "stage": "partner_confirmed", "proposedValue": 105000, "confirmedValue": 105000, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-21", "updatedAt": "2025-03-31", "daysInStage": 12}, {"id": "O024", "name": "Bramble Collective festival partnership", "brand": "Bramble Collective", "industry": "Media", "contact": "Meera Gupta", "campaignId": "SC04", "campaignName": "Partner Interest Form", "supportType": "in_kind", "stage": "partner_confirmed", "proposedValue": 35000, "confirmedValue": 35000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-23", "updatedAt": "2025-03-05", "daysInStage": 38}, {"id": "O025", "name": "Bramble Wellness festival partnership", "brand": "Bramble Wellness", "industry": "Mobility", "contact": "Nisha Gupta", "campaignId": "SC02", "campaignName": "Warm Partner Introductions", "supportType": "in_kind", "stage": "partner_confirmed", "proposedValue": 45000, "confirmedValue": 45000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-02", "updatedAt": "2025-03-12", "daysInStage": 30}, {"id": "O026", "name": "Bramble Threads festival partnership", "brand": "Bramble Threads", "industry": "Food and beverage", "contact": "Rohan Gupta", "campaignId": "SC05", "campaignName": "Creator Network Referrals", "supportType": "in_kind", "stage": "partner_confirmed", "proposedValue": 60000, "confirmedValue": 60000, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-09", "updatedAt": "2025-03-19", "daysInStage": 24}, {"id": "O027", "name": "Bramble Works festival partnership", "brand": "Bramble Works", "industry": "Education", "contact": "Tara Gupta", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "negotiating", "proposedValue": 70000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-01", "updatedAt": "2025-03-10", "daysInStage": 32}, {"id": "O028", "name": "Cedar Pantry festival partnership", "brand": "Cedar Pantry", "industry": "Consumer products", "contact": "Yash Gupta", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "negotiating", "proposedValue": 110000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-09", "updatedAt": "2025-03-18", "daysInStage": 24}, {"id": "O029", "name": "Cedar Studio festival partnership", "brand": "Cedar Studio", "industry": "Media", "contact": "Aanya Iyer", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-09", "updatedAt": "2025-02-27", "daysInStage": 44}, {"id": "O030", "name": "Cedar Devices festival partnership", "brand": "Cedar Devices", "industry": "Mobility", "contact": "Anika Iyer", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-16", "updatedAt": "2025-02-16", "daysInStage": 54}, {"id": "O031", "name": "Cedar Active festival partnership", "brand": "Cedar Active", "industry": "Food and beverage", "contact": "Diya Iyer", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-23", "updatedAt": "2025-02-26", "daysInStage": 44}, {"id": "O032", "name": "Cedar Learning festival partnership", "brand": "Cedar Learning", "industry": "Education", "contact": "Kavya Iyer", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-02", "updatedAt": "2025-03-09", "daysInStage": 34}, {"id": "O033", "name": "Cedar Living festival partnership", "brand": "Cedar Living", "industry": "Consumer products", "contact": "Meera Iyer", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-09", "updatedAt": "2025-03-21", "daysInStage": 22}, {"id": "O034", "name": "Cedar Collective festival partnership", "brand": "Cedar Collective", "industry": "Media", "contact": "Nisha Iyer", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-16", "updatedAt": "2025-04-03", "daysInStage": 8}, {"id": "O035", "name": "Cedar Wellness festival partnership", "brand": "Cedar Wellness", "industry": "Mobility", "contact": "Rohan Iyer", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-01-21", "updatedAt": "2025-01-21", "daysInStage": 80}, {"id": "O036", "name": "Cedar Threads festival partnership", "brand": "Cedar Threads", "industry": "Food and beverage", "contact": "Tara Iyer", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-01-28", "updatedAt": "2025-01-31", "daysInStage": 70}, {"id": "O037", "name": "Cedar Works festival partnership", "brand": "Cedar Works", "industry": "Education", "contact": "Yash Iyer", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-04", "updatedAt": "2025-02-11", "daysInStage": 60}, {"id": "O038", "name": "Daybreak Pantry festival partnership", "brand": "Daybreak Pantry", "industry": "Consumer products", "contact": "Aanya Jain", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-11", "updatedAt": "2025-02-23", "daysInStage": 48}, {"id": "O039", "name": "Daybreak Studio festival partnership", "brand": "Daybreak Studio", "industry": "Media", "contact": "Anika Jain", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-18", "updatedAt": "2025-03-08", "daysInStage": 34}, {"id": "O040", "name": "Daybreak Devices festival partnership", "brand": "Daybreak Devices", "industry": "Mobility", "contact": "Diya Jain", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-25", "updatedAt": "2025-02-25", "daysInStage": 46}, {"id": "O041", "name": "Daybreak Active festival partnership", "brand": "Daybreak Active", "industry": "Food and beverage", "contact": "Kavya Jain", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-04", "updatedAt": "2025-03-07", "daysInStage": 36}, {"id": "O042", "name": "Daybreak Learning festival partnership", "brand": "Daybreak Learning", "industry": "Education", "contact": "Meera Jain", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-11", "updatedAt": "2025-03-18", "daysInStage": 24}, {"id": "O043", "name": "Daybreak Living festival partnership", "brand": "Daybreak Living", "industry": "Consumer products", "contact": "Nisha Jain", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-18", "updatedAt": "2025-03-30", "daysInStage": 12}, {"id": "O044", "name": "Daybreak Collective festival partnership", "brand": "Daybreak Collective", "industry": "Media", "contact": "Rohan Jain", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-01-23", "updatedAt": "2025-02-10", "daysInStage": 60}, {"id": "O045", "name": "Daybreak Wellness festival partnership", "brand": "Daybreak Wellness", "industry": "Mobility", "contact": "Tara Jain", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-01-30", "updatedAt": "2025-01-30", "daysInStage": 72}, {"id": "O046", "name": "Daybreak Threads festival partnership", "brand": "Daybreak Threads", "industry": "Food and beverage", "contact": "Yash Jain", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-06", "updatedAt": "2025-02-09", "daysInStage": 62}, {"id": "O047", "name": "Daybreak Works festival partnership", "brand": "Daybreak Works", "industry": "Education", "contact": "Aanya Kapoor", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-13", "updatedAt": "2025-02-20", "daysInStage": 50}, {"id": "O048", "name": "Evergreen Pantry festival partnership", "brand": "Evergreen Pantry", "industry": "Consumer products", "contact": "Anika Kapoor", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-20", "updatedAt": "2025-03-04", "daysInStage": 38}, {"id": "O049", "name": "Evergreen Studio festival partnership", "brand": "Evergreen Studio", "industry": "Media", "contact": "Diya Kapoor", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-27", "updatedAt": "2025-03-17", "daysInStage": 26}, {"id": "O050", "name": "Evergreen Devices festival partnership", "brand": "Evergreen Devices", "industry": "Mobility", "contact": "Kavya Kapoor", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-03-06", "updatedAt": "2025-03-06", "daysInStage": 36}, {"id": "O051", "name": "Evergreen Active festival partnership", "brand": "Evergreen Active", "industry": "Food and beverage", "contact": "Meera Kapoor", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-03-13", "updatedAt": "2025-03-16", "daysInStage": 26}, {"id": "O052", "name": "Evergreen Learning festival partnership", "brand": "Evergreen Learning", "industry": "Education", "contact": "Nisha Kapoor", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-20", "updatedAt": "2025-03-27", "daysInStage": 16}, {"id": "O053", "name": "Evergreen Living festival partnership", "brand": "Evergreen Living", "industry": "Consumer products", "contact": "Rohan Kapoor", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-01-25", "updatedAt": "2025-02-06", "daysInStage": 64}, {"id": "O054", "name": "Evergreen Collective festival partnership", "brand": "Evergreen Collective", "industry": "Media", "contact": "Tara Kapoor", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "lost", "proposedValue": 125000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-01", "updatedAt": "2025-02-19", "daysInStage": 52}, {"id": "O055", "name": "Evergreen Wellness festival partnership", "brand": "Evergreen Wellness", "industry": "Mobility", "contact": "Yash Kapoor", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "prospecting", "proposedValue": 25000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-02-08", "updatedAt": "2025-02-08", "daysInStage": 62}, {"id": "O056", "name": "Evergreen Threads festival partnership", "brand": "Evergreen Threads", "industry": "Food and beverage", "contact": "Aanya Malhotra", "campaignId": "SC06", "campaignName": "Past Conversation Revival", "supportType": "cash", "stage": "contacted", "proposedValue": 40000, "confirmedValue": 0, "bankCleared": false, "owner": "Nisha Rao", "createdAt": "2025-02-15", "updatedAt": "2025-02-18", "daysInStage": 52}, {"id": "O057", "name": "Evergreen Works festival partnership", "brand": "Evergreen Works", "industry": "Education", "contact": "Anika Malhotra", "campaignId": "SC01", "campaignName": "Brand Discovery Email", "supportType": "cash", "stage": "proposal_sent", "proposedValue": 55000, "confirmedValue": 0, "bankCleared": false, "owner": "Riya Kapoor", "createdAt": "2025-02-22", "updatedAt": "2025-03-01", "daysInStage": 42}, {"id": "O058", "name": "Fable Pantry festival partnership", "brand": "Fable Pantry", "industry": "Consumer products", "contact": "Diya Malhotra", "campaignId": "SC03", "campaignName": "Brand Leader LinkedIn", "supportType": "cash", "stage": "negotiating", "proposedValue": 90000, "confirmedValue": 0, "bankCleared": false, "owner": "Meera Iyer", "createdAt": "2025-03-01", "updatedAt": "2025-03-13", "daysInStage": 30}], "owners": [{"id": "T01", "name": "Riya Kapoor", "brandsOwned": 35, "interactions": 195}, {"id": "T02", "name": "Kabir Shah", "brandsOwned": 126, "interactions": 683}, {"id": "T03", "name": "Meera Iyer", "brandsOwned": 0, "interactions": 0}, {"id": "T05", "name": "Nisha Rao", "brandsOwned": 19, "interactions": 72}], "activations": [{"id": "L001", "brand": "Beardo", "opportunityId": "O001", "campaign": "Creator Partners", "linkedAt": "2025-03-10"}, {"id": "L002", "brand": "Mosaic Mobility", "opportunityId": "O004", "campaign": "College Partnerships", "linkedAt": "2025-04-03"}, {"id": "L003", "brand": "Maple Devices", "opportunityId": "O007", "campaign": "Community Groups", "linkedAt": "2025-03-02"}]};
+
+    const INITIAL_TASKS = [
+      { id: "TK01", title: "Verify pre-fest bank receipts for 20 confirmed cash deals (₹20.0L reported)", owner: "Meera Iyer", campaignId: "SC04", priority: "High", deadline: "2025-04-04", status: "In Progress" },
+      { id: "TK02", title: "Run 48-hr commit-or-drop audit on 8 stalled negotiating deals (₹7.2L)", owner: "Riya Kapoor", campaignId: "SC03", priority: "High", deadline: "2025-04-05", status: "Todo" },
+      { id: "TK03", title: "Launch 'Give 2 Intros' ask across 10 Bengaluru alumni & past partners", owner: "Riya Kapoor", campaignId: "SC02", priority: "High", deadline: "2025-04-06", status: "Todo" },
+      { id: "TK04", title: "Package ₹1.5L Creator Growth Packs modeled on Beardo (L001)", owner: "Nisha Rao", campaignId: "SC05", priority: "Medium", deadline: "2025-04-07", status: "In Progress" }
+    ];
+
+    const STORAGE_KEY = "campusfest_growth_center_v1";
+
+    let state = loadState();
+    let activeTab = "overview";
+    let charts = {};
+    let pendingActions = {};
+
+    function cloneInitial() {
+      return {
+        meta: JSON.parse(JSON.stringify(INITIAL_DATA.meta)),
+        campaigns: JSON.parse(JSON.stringify(INITIAL_DATA.campaigns)),
+        opportunities: JSON.parse(JSON.stringify(INITIAL_DATA.opportunities)),
+        owners: JSON.parse(JSON.stringify(INITIAL_DATA.owners)),
+        activations: JSON.parse(JSON.stringify(INITIAL_DATA.activations)),
+        tasks: JSON.parse(JSON.stringify(INITIAL_TASKS))
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.campaigns && parsed.opportunities && parsed.tasks) return parsed;
+        }
+      } catch (e) {}
+      return cloneInitial();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function fmtL(val) {
+      return "₹" + (val / 100000).toFixed(2) + "L";
+    }
+    function fmtINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    function showToast(msg, tone = "navy") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const bg = tone === "emerald" ? "bg-emerald-700" : tone === "amber" ? "bg-amber-600" : "bg-navy-900";
+      el.className = `${bg} text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg pointer-events-auto transition-opacity duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    // ==================== LIVE ANALYTICS ENGINE ====================
+    function computeMetrics() {
+      const opps = state.opportunities;
+      const confirmed = opps.filter(o => o.stage === "partner_confirmed");
+      const confirmedCash = confirmed.filter(o => o.supportType === "cash");
+      const confirmedInKind = confirmed.filter(o => o.supportType === "in_kind");
+
+      const cashReported = confirmedCash.reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0);
+      const inKindReported = confirmedInKind.reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0);
+      const bankClearedCash = confirmedCash.filter(o => o.bankCleared).reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0);
+      const bankClearedCount = confirmedCash.filter(o => o.bankCleared).length;
+
+      const negotiating = opps.filter(o => o.stage === "negotiating");
+      const proposalSent = opps.filter(o => o.stage === "proposal_sent");
+      const openOpps = opps.filter(o => ["prospecting", "contacted", "proposal_sent", "negotiating"].includes(o.stage));
+      const openValue = openOpps.reduce((s, o) => s + o.proposedValue, 0);
+      const negValue = negotiating.reduce((s, o) => s + o.proposedValue, 0);
+      const propValue = proposalSent.reduce((s, o) => s + o.proposedValue, 0);
+
+      const weightedProjectedCash = cashReported + negValue * 0.5 + propValue * 0.25;
+      const totalBudget = state.campaigns.filter(c => c.status !== "Stopped" && c.status !== "Paused").reduce((s, c) => s + c.budget, 0);
+      const avgCashDeal = confirmedCash.length ? cashReported / confirmedCash.length : 0;
+
+      // Campaign rollups
+      const campStats = state.campaigns.map(c => {
+        const cOpps = opps.filter(o => o.campaignId === c.id);
+        const cConf = cOpps.filter(o => o.stage === "partner_confirmed");
+        const cCash = cConf.filter(o => o.supportType === "cash");
+        const cCashVal = cCash.reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0);
+        const cOpenVal = cOpps.filter(o => ["prospecting", "contacted", "proposal_sent", "negotiating"].includes(o.stage))
+                              .reduce((s, o) => s + o.proposedValue, 0);
+        const qualRate = c.brandsTouched ? (c.qualifiedBrands / c.brandsTouched) * 100 : 0;
+        const winRate = c.brandsTouched ? (cConf.length / c.brandsTouched) * 100 : 0;
+
+        let rec = "CHANGE / CAP";
+        let recReason = "Mid-funnel conversion lags warm channels; enforce 10-day stage kill rule.";
+        if (cConf.length >= 5 && winRate >= 35) {
+          rec = "SCALE";
+          recReason = `High-velocity winner (${winRate.toFixed(1)}% win rate, ${fmtL(cCashVal)} cash). Expand capacity.`;
+        } else if (cConf.length === 0 && c.interactions >= 200) {
+          rec = "STOP";
+          recReason = `${c.interactions} interactions across ${c.brandsTouched} brands for ₹0 closed. Reallocate rep immediately.`;
+        }
+        return { ...c, oppsCount: cOpps.length, confirmedCount: cConf.length, cashDeals: cCash.length, cashValue: cCashVal, openValue: cOpenVal, qualRate, winRate, rec, recReason };
+      });
+
+      // Industry rollups
+      const industries = ["Consumer products", "Mobility", "Food and beverage", "Education", "Media", "Personal care"];
+      const indStats = industries.map(ind => {
+        const iConf = confirmed.filter(o => o.industry === ind);
+        return {
+          industry: ind,
+          cash: iConf.filter(o => o.supportType === "cash").reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0),
+          inKind: iConf.filter(o => o.supportType === "in_kind").reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0),
+          deals: iConf.length
+        };
+      });
+
+      // Stage rollups
+      const stages = ["partner_confirmed", "negotiating", "proposal_sent", "contacted", "prospecting", "lost"];
+      const stageStats = stages.map(st => {
+        const list = opps.filter(o => o.stage === st);
+        return {
+          stage: st,
+          count: list.length,
+          value: list.reduce((s, o) => s + (st === "partner_confirmed" ? (o.confirmedValue || o.proposedValue) : o.proposedValue), 0)
+        };
+      });
+
+      // Owner rollups
+      const ownerStats = state.owners.map(ow => {
+        const owConf = confirmed.filter(o => o.owner === ow.name);
+        const owCash = owConf.filter(o => o.supportType === "cash").reduce((s, o) => s + (o.confirmedValue || o.proposedValue), 0);
+        const owOpen = openOpps.filter(o => o.owner === ow.name).length;
+        return { ...ow, confirmedDeals: owConf.length, confirmedCash: owCash, openDeals: owOpen };
+      });
+
+      const warmIds = ["SC02", "SC04", "SC05"];
+      const warmCash = campStats.filter(c => warmIds.includes(c.id)).reduce((s, c) => s + c.cashValue, 0);
+      const coldInteractions = campStats.filter(c => !warmIds.includes(c.id)).reduce((s, c) => s + c.interactions, 0);
+      const totalInteractions = campStats.reduce((s, c) => s + c.interactions, 0);
+
+      return {
+        totalOpps: opps.length,
+        confirmedCount: confirmed.length,
+        confirmedCashCount: confirmedCash.length,
+        confirmedInKindCount: confirmedInKind.length,
+        cashReported,
+        inKindReported,
+        totalReported: cashReported + inKindReported,
+        bankClearedCash,
+        bankClearedCount,
+        avgCashDeal,
+        openOpps,
+        openValue,
+        negotiating,
+        negValue,
+        proposalSent,
+        propValue,
+        weightedProjectedCash,
+        totalBudget,
+        campStats,
+        indStats,
+        stageStats,
+        ownerStats,
+        warmCashShare: cashReported ? (warmCash / cashReported) * 100 : 0,
+        coldInteractionShare: totalInteractions ? (coldInteractions / totalInteractions) * 100 : 0,
+        openTasks: state.tasks.filter(t => t.status !== "Done")
+      };
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      const m = computeMetrics();
+      renderOverview(m);
+      renderDiagnose(m);
+      renderDecisions(m);
+      renderExecution(m);
+      updateSimulator();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderOverview(m) {
+      const targetDeals = state.meta.targets.confirmedPartnershipsGoal;
+      const dealPct = Math.min(100, Math.round((m.confirmedCount / targetDeals) * 100));
+      const basePct = Math.round((m.cashReported / state.meta.targets.baseCashGoal) * 100);
+      const bankPct = m.cashReported ? Math.round((m.bankClearedCash / m.cashReported) * 100) : 0;
+
+      document.getElementById("overview-kpis").innerHTML = `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Reported Cash Confirmed</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">${m.confirmedCashCount} deals</span>
+          </div>
+          <div class="mt-2 text-2xl font-extrabold text-navy-900">${fmtL(m.cashReported)}</div>
+          <div class="mt-1 text-xs text-slate-500">Avg ${fmtL(m.avgCashDeal)} · +${fmtL(m.inKindReported)} in-kind (${m.confirmedInKindCount})</div>
+          <div class="mt-2.5 w-full bg-slate-100 rounded-full h-1.5"><div class="bg-navy-900 h-1.5 rounded-full" style="width:${Math.min(100, basePct)}%"></div></div>
+          <div class="mt-1 text-[11px] text-slate-500">${basePct}% of Base Cash Target (${fmtL(state.meta.targets.baseCashGoal)})</div>
+        </div>
+
+        <div class="bg-white rounded-xl border ${m.bankClearedCash === 0 ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200'} p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-slate-600 font-medium">
+            <span>Verified Bank-Cleared Cash</span>
+            <span class="px-2 py-0.5 rounded-full ${m.bankClearedCash === 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} font-semibold">${bankPct}% verified</span>
+          </div>
+          <div class="mt-2 text-2xl font-extrabold ${m.bankClearedCash === 0 ? 'text-amber-700' : 'text-emerald-700'}">${fmtL(m.bankClearedCash)}</div>
+          <div class="mt-1 text-xs text-slate-600">${m.bankClearedCount} of ${m.confirmedCashCount} cash deals verified in bank</div>
+          <div class="mt-2.5 text-[11px] ${m.bankClearedCash === 0 ? 'text-amber-800 font-medium' : 'text-slate-500'}">
+            ${m.bankClearedCash === 0 ? '⚠ Dataset gap: mark cleared in Execute tab' : 'Bank settlement tracking active'}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Partnerships vs. Revised Goal</span>
+            <span class="px-2 py-0.5 rounded-full bg-navy-50 text-navy-900 font-semibold">${dealPct}%</span>
+          </div>
+          <div class="mt-2 text-2xl font-extrabold text-navy-900">${m.confirmedCount} <span class="text-sm font-semibold text-slate-400">/ ${targetDeals}</span></div>
+          <div class="mt-1 text-xs text-slate-500">Qualified Brands: <strong class="text-emerald-700">${state.meta.qualifiedBrands} / ${state.meta.targets.qualifiedBrandsGoal}</strong> (beat goal)</div>
+          <div class="mt-2.5 w-full bg-slate-100 rounded-full h-1.5"><div class="bg-amber-600 h-1.5 rounded-full" style="width:${dealPct}%"></div></div>
+          <div class="mt-1 text-[11px] text-slate-500">${Math.max(0, targetDeals - m.confirmedCount)} deals short of revised plan</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Weighted Projected Cash</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">Budget ${fmtINR(m.totalBudget)}</span>
+          </div>
+          <div class="mt-2 text-2xl font-extrabold text-navy-900">${fmtL(m.weightedProjectedCash)}</div>
+          <div class="mt-1 text-xs text-slate-500">Open Pipeline: ${fmtL(m.openValue)} (${m.openOpps.length} deals)</div>
+          <div class="mt-2.5 text-[11px] text-slate-500">Stretch Goal: <strong>${fmtL(state.meta.targets.stretchCashGoal)}</strong> · ROI: <strong>${m.totalBudget ? (m.cashReported / m.totalBudget).toFixed(1) + '×' : '—'}</strong></div>
+        </div>
+      `;
+
+      document.getElementById("funnel-badge").textContent = `${((m.confirmedCount / state.meta.totalBrands) * 100).toFixed(1)}% brand win rate`;
+
+      // Funnel Chart
+      if (charts.funnel) charts.funnel.destroy();
+      charts.funnel = new Chart(document.getElementById("chart-funnel"), {
+        type: "bar",
+        data: {
+          labels: ["Target Brands", "Positive Replies", "Meetings Held", "Qualified Brands", "Opportunities", "Confirmed Deals"],
+          datasets: [{
+            label: "Count",
+            data: [state.meta.totalBrands, state.meta.positiveReplyBrands, state.meta.meetingHeldBrands, state.meta.qualifiedBrands, m.totalOpps, m.confirmedCount],
+            backgroundColor: ["#94A3B8", "#64748B", "#3B82F6", "#1E4D82", "#D97706", "#059669"],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: "#F1F5F9" } }, y: { grid: { display: false } } }
+        }
+      });
+
+      // Campaign Chart
+      if (charts.campaigns) charts.campaigns.destroy();
+      charts.campaigns = new Chart(document.getElementById("chart-campaigns"), {
+        type: "bar",
+        data: {
+          labels: m.campStats.map(c => c.id + " · " + c.name.split(" ")[0]),
+          datasets: [
+            { label: "Confirmed Cash (₹L)", data: m.campStats.map(c => +(c.cashValue / 100000).toFixed(2)), backgroundColor: "#0F2A4A", borderRadius: 5 },
+            { label: "Open Pipeline (₹L)", data: m.campStats.map(c => +(c.openValue / 100000).toFixed(2)), backgroundColor: "#F59E0B", borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, grid: { color: "#F1F5F9" }, ticks: { callback: v => "₹" + v + "L" } }, x: { grid: { display: false } } }
+        }
+      });
+
+      // Campaign Table
+      document.getElementById("overview-campaign-tbody").innerHTML = m.campStats.map(c => {
+        const badgeClass = c.status === "Scaled" ? "bg-emerald-100 text-emerald-800" : c.status === "Stopped" || c.status === "Paused" ? "bg-rose-100 text-rose-800" : "bg-blue-50 text-blue-800";
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="px-4 py-3 font-semibold text-navy-900">${c.id} · ${c.name}<div class="text-[11px] font-normal text-slate-400">${c.channel}</div></td>
+            <td class="px-4 py-3 text-slate-700">${c.owner}</td>
+            <td class="px-4 py-3 text-right font-medium">${c.interactions}</td>
+            <td class="px-4 py-3 text-right">${c.brandsTouched}</td>
+            <td class="px-4 py-3 text-right ${c.qualRate >= 70 ? 'text-emerald-700 font-semibold' : c.qualRate < 15 ? 'text-rose-600 font-semibold' : ''}">${c.qualRate.toFixed(1)}%</td>
+            <td class="px-4 py-3 text-right font-semibold">${c.cashDeals}</td>
+            <td class="px-4 py-3 text-right font-bold text-navy-900">${fmtL(c.cashValue)}</td>
+            <td class="px-4 py-3 text-right text-slate-600">${fmtINR(c.budget)}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeClass}">${c.status}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderDiagnose(m) {
+      document.getElementById("diagnostic-alerts").innerHTML = `
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+          <div class="flex items-center gap-2 text-rose-800 font-bold text-xs uppercase tracking-wide mb-1">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i> Severe Channel Misallocation
+          </div>
+          <p class="text-xs text-rose-900 leading-relaxed">
+            Warm & Inbound channels (SC02, SC04, SC05) drive <strong>${m.warmCashShare.toFixed(0)}% of all confirmed cash (${fmtL(m.cashReported)})</strong>, while Cold Outbound (SC01, SC03, SC06) consumed <strong>${m.coldInteractionShare.toFixed(0)}% of all outreach interactions</strong> for ₹0 closed in the baseline.
+          </p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div class="flex items-center gap-2 text-amber-800 font-bold text-xs uppercase tracking-wide mb-1">
+            <i data-lucide="clock" class="w-4 h-4"></i> Mid-Funnel Stall Bottleneck
+          </div>
+          <p class="text-xs text-amber-900 leading-relaxed">
+            <strong>${m.openOpps.length} open opportunities (${fmtL(m.openValue)})</strong> remain unclosed—including <strong>${m.negotiating.length} in Negotiating (${fmtL(m.negValue)})</strong> and <strong>${m.proposalSent.length} in Proposal Sent (${fmtL(m.propValue)})</strong>. Historical winning deals closed in <strong>10.2 days</strong> from opportunity creation.
+          </p>
+        </div>
+      `;
+
+      // Industry Chart
+      if (charts.industry) charts.industry.destroy();
+      charts.industry = new Chart(document.getElementById("chart-industry"), {
+        type: "bar",
+        data: {
+          labels: m.indStats.map(i => i.industry),
+          datasets: [
+            { label: "Cash (₹L)", data: m.indStats.map(i => +(i.cash / 100000).toFixed(2)), backgroundColor: "#0F2A4A", borderRadius: 4 },
+            { label: "In-Kind (₹L)", data: m.indStats.map(i => +(i.inKind / 100000).toFixed(2)), backgroundColor: "#CBD5E1", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: "#F1F5F9" }, ticks: { callback: v => "₹" + v + "L" } } }
+        }
+      });
+
+      // Stages Chart
+      if (charts.stages) charts.stages.destroy();
+      charts.stages = new Chart(document.getElementById("chart-stages"), {
+        type: "bar",
+        data: {
+          labels: m.stageStats.map(s => s.stage.replace("_", " ")),
+          datasets: [{
+            label: "Value (₹L)",
+            data: m.stageStats.map(s => +(s.value / 100000).toFixed(2)),
+            backgroundColor: ["#059669", "#D97706", "#3B82F6", "#64748B", "#94A3B8", "#E11D48"],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, grid: { color: "#F1F5F9" }, ticks: { callback: v => "₹" + v + "L" } }, x: { grid: { display: false } } }
+        }
+      });
+
+      // Owner Workload
+      document.getElementById("owner-workload-list").innerHTML = m.ownerStats.map(ow => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80">
+          <div class="flex justify-between items-center text-xs font-bold text-navy-900">
+            <span>${ow.name}</span>
+            <span class="${ow.confirmedDeals === 0 ? 'text-rose-600' : 'text-emerald-700'}">${ow.confirmedDeals} wins · ${fmtL(ow.confirmedCash)}</span>
+          </div>
+          <div class="mt-1 flex justify-between text-[11px] text-slate-500">
+            <span>${ow.interactions} outreach interactions</span>
+            <span>${ow.openDeals} open opps</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-200 rounded-full h-1.5">
+            <div class="${ow.confirmedDeals === 0 ? 'bg-rose-500' : 'bg-navy-900'} h-1.5 rounded-full" style="width:${Math.min(100, Math.round((ow.interactions / 700) * 100))}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      // Stalled Deals Watchlist
+      const stalled = [...m.negotiating, ...m.proposalSent].sort((a, b) => b.proposedValue - a.proposedValue);
+      document.getElementById("stalled-total-badge").textContent = `${stalled.length} deals · ${fmtL(m.negValue + m.propValue)}`;
+      document.getElementById("stalled-deals-tbody").innerHTML = stalled.length ? stalled.map(o => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-semibold text-navy-900">${o.brand}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${o.stage === 'negotiating' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}">${o.stage.replace("_", " ")}</span></td>
+          <td class="px-4 py-2.5 text-slate-600">${o.campaignId}</td>
+          <td class="px-4 py-2.5 text-slate-600">${o.owner}</td>
+          <td class="px-4 py-2.5 text-right font-bold">${fmtL(o.proposedValue)}</td>
+          <td class="px-4 py-2.5 text-right ${o.daysInStage > 10 ? 'text-rose-600 font-bold' : 'text-slate-600'}">${o.daysInStage}d</td>
+          <td class="px-4 py-2.5 text-right">
+            <button data-followup-opp="${o.id}" class="px-2.5 py-1 rounded-md bg-navy-900 text-white text-[11px] font-semibold hover:bg-navy-800 transition">+ Task</button>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">No stalled deals in Negotiating or Proposal Sent.</td></tr>`;
+    }
+
+    function renderDecisions(m) {
+      document.getElementById("decision-cards-grid").innerHTML = m.campStats.map(c => {
+        const badge = c.rec === "SCALE" ? "bg-emerald-700 text-white" : c.rec === "STOP" ? "bg-rose-700 text-white" : "bg-amber-600 text-white";
+        const targetStatus = c.rec === "SCALE" ? "Scaled" : c.rec === "STOP" ? "Stopped" : "Paused";
+        const applied = c.status === targetStatus;
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 bg-slate-50/40">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold text-navy-900">${c.id} · ${c.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${c.rec}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${c.recReason}</p>
+            </div>
+            <div class="pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[11px]">
+              <span class="text-slate-500">Current: <strong class="text-slate-800">${c.status}</strong></span>
+              <button data-apply-rec="${c.id}" data-rec-status="${targetStatus}" ${applied ? 'disabled' : ''} class="px-2.5 py-1 rounded-md font-semibold transition ${applied ? 'bg-slate-200 text-slate-500 cursor-default' : 'bg-navy-900 text-white hover:bg-navy-800'}">
+                ${applied ? 'Applied ✓' : 'Apply ' + c.rec}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateSimulator() {
+      const sc02 = Number(document.getElementById("sim-sc02").value);
+      const sc05Avg = Number(document.getElementById("sim-sc05").value);
+      const sc04 = Number(document.getElementById("sim-sc04").value);
+      const coll = Number(document.getElementById("sim-coll").value) / 100;
+
+      document.getElementById("sim-val-sc02").textContent = sc02;
+      document.getElementById("sim-val-sc05").textContent = "₹" + sc05Avg.toFixed(2) + "L";
+      document.getElementById("sim-val-sc04").textContent = sc04;
+      document.getElementById("sim-val-coll").textContent = Math.round(coll * 100) + "%";
+
+      // Model math aligned with Slide 1 (diminishing-return win rates)
+      const sc02Deals = Math.round(sc02 * 0.40);
+      const sc05Deals = 12;
+      const sc04Deals = Math.round(sc04 * 0.25);
+      const sc03Deals = 3;
+
+      const signedL = (sc02Deals * 1.50) + (sc05Deals * sc05Avg) + (sc04Deals * 1.25) + (sc03Deals * 1.20);
+      const collectedL = signedL * coll;
+      const totalDeals = sc02Deals + sc05Deals + sc04Deals + sc03Deals;
+
+      document.getElementById("sim-total-cash").textContent = "₹" + collectedL.toFixed(2) + "L";
+      const diffBase = collectedL - 23.12;
+      const diffStretch = collectedL - 48.30;
+      document.getElementById("sim-vs-base").textContent = (diffBase >= 0 ? "+" : "") + "₹" + diffBase.toFixed(1) + "L";
+      document.getElementById("sim-vs-base").className = "text-sm font-bold " + (diffBase >= 0 ? "text-emerald-700" : "text-rose-600");
+      document.getElementById("sim-vs-stretch").textContent = Math.abs(diffStretch) < 0.5 ? "On Target" : (diffStretch >= 0 ? "+" : "") + "₹" + diffStretch.toFixed(1) + "L";
+      document.getElementById("sim-vs-stretch").className = "text-sm font-bold " + (diffStretch >= -0.5 ? "text-emerald-700" : "text-amber-700");
+      document.getElementById("sim-deals").textContent = totalDeals + " deals";
+    }
+
+    function renderExecution(m) {
+      // Tasks
+      document.getElementById("tasks-list").innerHTML = state.tasks.length ? state.tasks.map(t => {
+        const pColor = t.priority === "High" ? "bg-rose-100 text-rose-800" : t.priority === "Medium" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-600";
+        const isDone = t.status === "Done";
+        return `
+          <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <input type="checkbox" data-toggle-task="${t.id}" ${isDone ? 'checked' : ''} class="mt-0.5 rounded accent-navy-900 cursor-pointer" />
+              <div class="min-w-0">
+                <div class="text-xs font-semibold ${isDone ? 'line-through text-slate-400' : 'text-slate-800'}">${t.title}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${t.owner} · ${t.campaignId} · Due ${t.deadline}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${pColor}">${t.priority}</span>
+              <button data-delete-task="${t.id}" class="text-slate-400 hover:text-rose-600 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<div class="p-6 text-center text-xs text-slate-400">No tasks yet. Add one or ask AI Copilot.</div>`;
+
+      // Campaign Controls
+      document.getElementById("campaign-controls-list").innerHTML = state.campaigns.map(c => `
+        <div class="px-4 py-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-navy-900 truncate">${c.id} · ${c.name}</span>
+            <select data-camp-status="${c.id}" class="text-[11px] border border-slate-200 rounded-md px-2 py-1 bg-white font-semibold">
+              ${["Active", "Scaled", "Paused", "Stopped"].map(st => `<option ${c.status === st ? 'selected' : ''}>${st}</option>`).join("")}
+            </select>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <select data-camp-owner="${c.id}" class="text-[11px] border border-slate-200 rounded-md px-2 py-1 bg-white text-slate-600">
+              ${["Riya Kapoor", "Nisha Rao", "Meera Iyer", "Kabir Shah"].map(ow => `<option ${c.owner === ow ? 'selected' : ''}>${ow}</option>`).join("")}
+            </select>
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] text-slate-400">₹</span>
+              <input type="number" step="1000" min="0" data-camp-budget="${c.id}" value="${c.budget}" class="w-20 text-right text-[11px] border border-slate-200 rounded-md px-1.5 py-1" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Pipeline Editor
+      const stageFilter = document.getElementById("filter-stage").value;
+      const campFilter = document.getElementById("filter-campaign").value;
+      const filtered = state.opportunities.filter(o =>
+        (stageFilter === "all" || o.stage === stageFilter) &&
+        (campFilter === "all" || o.campaignId === campFilter)
+      );
+
+      document.getElementById("pipeline-editor-tbody").innerHTML = filtered.map(o => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="px-4 py-2.5">
+            <div class="font-semibold text-navy-900">${o.brand}</div>
+            <div class="text-[10px] text-slate-400">${o.id} · ${o.industry}</div>
+          </td>
+          <td class="px-4 py-2.5 text-slate-600">${o.campaignId}</td>
+          <td class="px-4 py-2.5 text-slate-600">${o.owner}</td>
+          <td class="px-4 py-2.5">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${o.supportType === 'cash' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${o.supportType}</span>
+          </td>
+          <td class="px-4 py-2.5">
+            <select data-opp-stage="${o.id}" class="text-[11px] border border-slate-200 rounded-md px-2 py-1 bg-white font-medium">
+              ${["prospecting", "contacted", "proposal_sent", "negotiating", "partner_confirmed", "lost", "withdrawn"].map(st =>
+                `<option value="${st}" ${o.stage === st ? 'selected' : ''}>${st.replace("_", " ")}</option>`
+              ).join("")}
+            </select>
+          </td>
+          <td class="px-4 py-2.5 text-right">
+            <input type="number" step="5000" min="0" data-opp-val="${o.id}" value="${o.stage === 'partner_confirmed' ? (o.confirmedValue || o.proposedValue) : o.proposedValue}" class="w-24 text-right text-[11px] font-semibold border border-slate-200 rounded-md px-2 py-1" />
+          </td>
+          <td class="px-4 py-2.5 text-center">
+            <input type="checkbox" data-opp-bank="${o.id}" ${o.bankCleared ? 'checked' : ''} ${o.stage !== 'partner_confirmed' || o.supportType !== 'cash' ? 'disabled' : ''} class="rounded accent-emerald-600 cursor-pointer disabled:opacity-30" title="Mark pre-fest bank receipt verified" />
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // ==================== EMBEDDED AI GROWTH ANALYST & COPILOT ====================
+    function addChatMessage(role, htmlBody, actionSpec = null) {
+      const stream = document.getElementById("copilot-messages");
+      const wrapper = document.createElement("div");
+      wrapper.className = role === "user" ? "flex justify-end" : "flex justify-start";
+
+      let actionHtml = "";
+      if (actionSpec) {
+        const aid = "act_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        pendingActions[aid] = actionSpec;
+        actionHtml = `
+          <div id="${aid}" class="mt-2.5 p-2.5 rounded-lg bg-amber-50 border border-amber-200 space-y-2">
+            <div class="text-[11px] font-bold text-amber-900 flex items-center gap-1.5">
+              <span>⚡ Proposed Action (Requires Confirmation)</span>
+            </div>
+            <p class="text-[11px] text-amber-800">${actionSpec.description}</p>
+            <div class="flex items-center gap-2">
+              <button data-confirm-action="${aid}" class="px-2.5 py-1 rounded-md bg-navy-900 text-white text-[11px] font-semibold hover:bg-navy-800 transition">Confirm & Execute</button>
+              <button data-dismiss-action="${aid}" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-[11px] hover:bg-slate-50 transition">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }
+
+      wrapper.innerHTML = role === "user"
+        ? `<div class="max-w-[85%] rounded-2xl rounded-br-sm bg-navy-900 text-white px-3.5 py-2 leading-relaxed">${htmlBody}</div>`
+        : `<div class="max-w-[92%] rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed space-y-1.5">${htmlBody}${actionHtml}</div>`;
+
+      stream.appendChild(wrapper);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function analyzeQuery(rawText) {
+      const q = rawText.toLowerCase();
+      const m = computeMetrics();
+      const sc01 = m.campStats.find(c => c.id === "SC01");
+      const sc02 = m.campStats.find(c => c.id === "SC02");
+      const sc04 = m.campStats.find(c => c.id === "SC04");
+      const sc05 = m.campStats.find(c => c.id === "SC05");
+
+      // 1. Direct execution request: pause/stop SC01
+      if ((q.includes("pause") || q.includes("stop") || q.includes("kill")) && (q.includes("sc01") || q.includes("email") || q.includes("kabir"))) {
+        return {
+          html: `
+            <p><strong>Evidence:</strong> <strong>SC01 (Brand Discovery Email)</strong> currently has <strong>${sc01.interactions} interactions</strong> across ${sc01.brandsTouched} brands with <strong>${sc01.qualRate.toFixed(1)}% qualification</strong> and <strong>${fmtL(sc01.cashValue)} confirmed cash</strong> (status: ${sc01.status}).</p>
+            <p>Stopping SC01 immediately frees Kabir Shah's bandwidth to co-run <strong>SC02 (Warm Partner Introductions)</strong>, which has a <strong>${sc02.winRate.toFixed(0)}% win rate</strong>.</p>
+          `,
+          action: {
+            type: "stop_sc01",
+            description: "Set SC01 status to 'Stopped', set SC01 budget to ₹0, and create a High-priority task to reallocate Kabir Shah to SC02 Warm Introductions."
+          }
+        };
+      }
+
+      // 2. Bank receipt / uncertainty / missing data
+      if (q.includes("bank") || q.includes("cash in") || q.includes("missing") || q.includes("uncertain") || q.includes("verify")) {
+        const unverified = m.confirmedCashCount - m.bankClearedCount;
+        return {
+          html: `
+            <p><strong>Live Bank Cash Status:</strong> <strong>${fmtL(m.bankClearedCash)}</strong> is verified in bank (${m.bankClearedCount}/${m.confirmedCashCount} cash deals) out of <strong>${fmtL(m.cashReported)}</strong> reported cash.</p>
+            <p><strong>Uncertainty & Missing Data:</strong> Per the CampusFest 2025 source <em>Read me</em>, reported deal values are <strong>not proof of bank receipt</strong>, and partner activations (Beardo, Mosaic, Maple) record association rather than proven causal uplift. Until finance marks deals cleared in the <strong>Execute</strong> tab, ${unverified} deals (${fmtL(m.cashReported - m.bankClearedCash)}) remain unverified cash.</p>
+          `,
+          action: unverified > 0 ? {
+            type: "bank_audit_task",
+            description: `Create a High-priority Finance task for Meera Iyer to collect bank receipts for the ${unverified} unverified cash deals (${fmtL(m.cashReported - m.bankClearedCash)}).`
+          } : null
+        };
+      }
+
+      // 3. Scale vs Stop / Campaigns
+      if (q.includes("scale") || q.includes("stop") || q.includes("campaign") || q.includes("channel") || q.includes("perform")) {
+        return {
+          html: `
+            <p><strong>Live Campaign Diagnosis:</strong></p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong class="text-emerald-700">SCALE:</strong> <strong>SC02 Warm Intros</strong> (${fmtL(sc02.cashValue)}, ${sc02.winRate.toFixed(0)}% win), <strong>SC05 Creator Referrals</strong> (${fmtL(sc05.cashValue)}, ${sc05.winRate.toFixed(1)}% win), and <strong>SC04 Web Inbound</strong> (${fmtL(sc04.cashValue)}, ${sc04.winRate.toFixed(1)}% win). Together they drive <strong>${m.warmCashShare.toFixed(0)}%</strong> of all cash.</li>
+              <li><strong class="text-rose-700">STOP:</strong> <strong>SC01 Brand Discovery Email</strong> (${sc01.interactions} touches, ${fmtL(sc01.cashValue)} cash).</li>
+              <li><strong class="text-amber-700">CAP (15%):</strong> SC03 LinkedIn & SC06 Revival until they prove ≤10-day close velocity.</li>
+            </ul>
+            <p class="text-[11px] text-slate-500"><em>Distinction:</em> Win rates & cash are observed dataset actuals; campaign budgets (${fmtINR(m.totalBudget)} active) are strategy allocations.</p>
+          `,
+          action: sc01.status !== "Stopped" ? {
+            type: "stop_sc01",
+            description: "Apply recommendation: Stop SC01 (Cold Email), scale SC02/SC05/SC04, and log a reallocation task for Kabir Shah."
+          } : null
+        };
+      }
+
+      // 4. Bottlenecks / Stalled deals
+      if (q.includes("bottleneck") || q.includes("stall") || q.includes("stuck") || q.includes("why") || q.includes("miss")) {
+        const topNeg = m.negotiating.sort((a, b) => b.proposedValue - a.proposedValue).slice(0, 3);
+        const topList = topNeg.map(o => `${o.brand} (${fmtL(o.proposedValue)}, ${o.owner})`).join(", ");
+        return {
+          html: `
+            <p><strong>Primary Bottleneck — Mid-Funnel Stalls:</strong> We beat our qualification goal (<strong>${state.meta.qualifiedBrands} vs ${state.meta.targets.qualifiedBrandsGoal}</strong>), yet sit at <strong>${m.confirmedCount}/${state.meta.targets.confirmedPartnershipsGoal}</strong> confirmed deals because <strong>${m.openOpps.length} deals (${fmtL(m.openValue)})</strong> are stuck open—led by <strong>${m.negotiating.length} in Negotiating (${fmtL(m.negValue)})</strong>.</p>
+            <p><strong>Top Stalled Deals:</strong> ${topList || "None currently negotiating"}.</p>
+            <p><strong>Recommendation:</strong> Trigger a 48-hour commit-or-drop deadline on every deal aged >10 days (our historical median close time is 10.2 days).</p>
+          `,
+          action: m.negotiating.length > 0 ? {
+            type: "stalled_tasks",
+            description: `Create immediate 48-hr follow-up tasks for the top ${Math.min(3, m.negotiating.length)} stalled negotiating deals (${fmtL(topNeg.reduce((s, o) => s + o.proposedValue, 0))}).`
+          } : null
+        };
+      }
+
+      // 5. Targets vs Actuals / Funnel
+      if (q.includes("target") || q.includes("goal") || q.includes("track") || q.includes("funnel") || q.includes("progress")) {
+        const dealGap = Math.max(0, state.meta.targets.confirmedPartnershipsGoal - m.confirmedCount);
+        const stretchGap = Math.max(0, state.meta.targets.stretchCashGoal - m.cashReported);
+        return {
+          html: `
+            <p><strong>Live Targets vs. Actuals:</strong></p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>Qualified Brands:</strong> ${state.meta.qualifiedBrands} / ${state.meta.targets.qualifiedBrandsGoal} (<strong>+9% ahead</strong>)</li>
+              <li><strong>Confirmed Partnerships:</strong> ${m.confirmedCount} / ${state.meta.targets.confirmedPartnershipsGoal} (${dealGap === 0 ? 'Goal met!' : dealGap + ' deals short'})</li>
+              <li><strong>Reported Cash:</strong> ${fmtL(m.cashReported)} vs. Base ${fmtL(state.meta.targets.baseCashGoal)} & Stretch ${fmtL(state.meta.targets.stretchCashGoal)} (${fmtL(stretchGap)} to stretch)</li>
+              <li><strong>Weighted Projected Cash:</strong> ${fmtL(m.weightedProjectedCash)} (assuming 50% of negotiating & 25% of proposals close)</li>
+            </ul>
+            <p class="text-[11px] text-slate-500"><em>Caveat:</em> Only ${fmtL(m.bankClearedCash)} is currently marked bank-cleared.</p>
+          `,
+          action: null
+        };
+      }
+
+      // 6. Owner / Team workload
+      if (q.includes("owner") || q.includes("team") || q.includes("kabir") || q.includes("riya") || q.includes("nisha") || q.includes("workload")) {
+        const rows = m.ownerStats.map(o => `<li><strong>${o.name}:</strong> ${o.interactions} interactions → <strong>${o.confirmedDeals} wins (${fmtL(o.confirmedCash)})</strong>, ${o.openDeals} open</li>`).join("");
+        return {
+          html: `
+            <p><strong>Live Team Workload Audit:</strong></p>
+            <ul class="list-disc pl-4 space-y-1">${rows}</ul>
+            <p><strong>Diagnosis:</strong> Kabir Shah carried 72% of outreach interactions (primarily cold email SC01) with 0 closed partnerships. Shifting Kabir to SC02/SC04 is our fastest capacity unlock.</p>
+          `,
+          action: {
+            type: "stop_sc01",
+            description: "Stop SC01 Cold Email and create a High-priority task to transition Kabir Shah to SC02 Warm Partner Introductions."
+          }
+        };
+      }
+
+      // 7. Industry / Beardo / Activations
+      if (q.includes("industry") || q.includes("beardo") || q.includes("vertical") || q.includes("activation")) {
+        const sortedInd = [...m.indStats].sort((a, b) => b.cash - a.cash);
+        return {
+          html: `
+            <p><strong>Top Cash Verticals:</strong> ${sortedInd.slice(0, 3).map(i => `<strong>${i.industry}</strong> (${fmtL(i.cash)})`).join(", ")}.</p>
+            <p><strong>Beardo Case Evidence:</strong> Beardo closed our highest single cash deal (<strong>₹2.00L</strong> via SC02 Warm Intro + Creator Partners activation L001), proving 2× average ticket size. However, Beardo's ₹30K late upsell (O002) was lost on Apr 3—just 9 days before Day 1—showing why bundles must be pitched upfront.</p>
+            <p class="text-[11px] text-slate-500"><em>Evidence note:</em> Per source guidance, activation links record association, not proven causal attendee uplift.</p>
+          `,
+          action: null
+        };
+      }
+
+      // 8. Tasks / Execution
+      if (q.includes("task") || q.includes("todo") || q.includes("next") || q.includes("priorit")) {
+        const openList = m.openTasks.slice(0, 4).map(t => `<li>[${t.priority}] ${t.title} (${t.owner})</li>`).join("");
+        return {
+          html: `
+            <p><strong>Open Execution Tasks (${m.openTasks.length}):</strong></p>
+            <ul class="list-disc pl-4 space-y-1">${openList || "<li>All tasks completed!</li>"}</ul>
+            <p><strong>Top Priority Right Now:</strong> Verify bank receipts (${fmtL(m.cashReported - m.bankClearedCash)} unverified) and clear stalled negotiating deals (${fmtL(m.negValue)}).</p>
+          `,
+          action: null
+        };
+      }
+
+      // Fallback: intelligent grounded summary
+      return {
+        html: `
+          <p>Here is your live snapshot from the current Growth Center state:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Confirmed Cash:</strong> ${fmtL(m.cashReported)} across ${m.confirmedCashCount} deals (<strong>${fmtL(m.bankClearedCash)}</strong> bank-verified).</li>
+            <li><strong>Open Pipeline:</strong> ${m.openOpps.length} deals worth ${fmtL(m.openValue)} (${m.negotiating.length} negotiating).</li>
+            <li><strong>Top Lever:</strong> Scale SC02/SC05/SC04 (${m.warmCashShare.toFixed(0)}% of cash) and stop SC01 (${sc01.interactions} interactions, ${fmtL(sc01.cashValue)}).</li>
+          </ul>
+          <p class="text-[11px] text-slate-500">Try asking about <em>targets</em>, <em>bottlenecks</em>, <em>bank cash</em>, <em>owner workload</em>, <em>Beardo</em>, or say <em>"Pause SC01 and reallocate Kabir"</em>.</p>
+        `,
+        action: null
+      };
+    }
+
+    function executeAction(actionId) {
+      const act = pendingActions[actionId];
+      if (!act) return;
+
+      if (act.type === "stop_sc01") {
+        const sc01 = state.campaigns.find(c => c.id === "SC01");
+        if (sc01) { sc01.status = "Stopped"; sc01.budget = 0; }
+        ["SC02", "SC04", "SC05"].forEach(id => {
+          const c = state.campaigns.find(x => x.id === id);
+          if (c && c.status === "Active") c.status = "Scaled";
+        });
+        state.tasks.unshift({
+          id: "TK" + (state.tasks.length + 10),
+          title: "Reallocate Kabir Shah from stopped SC01 cold email to SC02 Warm Intros",
+          owner: "Kabir Shah",
+          campaignId: "SC02",
+          priority: "High",
+          deadline: "2025-04-04",
+          status: "Todo"
+        });
+        showToast("SC01 stopped, warm channels scaled & task created!", "emerald");
+      } else if (act.type === "stalled_tasks") {
+        const m = computeMetrics();
+        const topNeg = m.negotiating.sort((a, b) => b.proposedValue - a.proposedValue).slice(0, 3);
+        topNeg.forEach((o, idx) => {
+          state.tasks.unshift({
+            id: "TK" + (state.tasks.length + 10 + idx),
+            title: `48-hr commit-or-drop call: ${o.brand} (${fmtL(o.proposedValue)})`,
+            owner: o.owner,
+            campaignId: o.campaignId,
+            priority: "High",
+            deadline: "2025-04-05",
+            status: "Todo"
+          });
+        });
+        showToast(`Created ${topNeg.length} stalled-deal follow-up tasks!`, "emerald");
+      } else if (act.type === "bank_audit_task") {
+        state.tasks.unshift({
+          id: "TK" + (state.tasks.length + 10),
+          title: "Collect pre-fest bank transfer proofs for all unverified cash deals",
+          owner: "Meera Iyer",
+          campaignId: "SC04",
+          priority: "High",
+          deadline: "2025-04-04",
+          status: "Todo"
+        });
+        showToast("Bank-receipt verification task added to Execution!", "emerald");
+      } else if (act.type === "custom_task") {
+        state.tasks.unshift({
+          id: "TK" + (state.tasks.length + 10),
+          title: act.taskTitle || act.description || "Follow up on Copilot recommendation",
+          owner: act.taskOwner || "Riya Kapoor",
+          campaignId: act.campaignId || "SC02",
+          priority: act.priority || "High",
+          deadline: "2025-04-05",
+          status: "Todo"
+        });
+        showToast("Copilot action task added to Execution!", "emerald");
+      }
+
+      saveState();
+      renderAll();
+
+      const card = document.getElementById(actionId);
+      if (card) {
+        card.innerHTML = `<div class="text-[11px] font-semibold text-emerald-700">✓ Executed — Dashboard, campaigns & tasks updated live.</div>`;
+        card.className = "mt-2 p-2 rounded-lg bg-emerald-50 border border-emerald-200";
+      }
+    }
+
+    // ==================== EVENT WIRING ====================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ["overview", "diagnose", "decisions", "execution"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+      renderAll();
+    }
+
+    document.addEventListener("click", e => {
+      const tabBtn = e.target.closest(".tab-btn");
+      if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+      const chipBtn = e.target.closest(".chip-btn");
+      if (chipBtn) {
+        handleCopilotMessage(chipBtn.dataset.prompt);
+        return;
+      }
+
+      const confAct = e.target.closest("[data-confirm-action]");
+      if (confAct) { executeAction(confAct.dataset.confirmAction); return; }
+
+      const disAct = e.target.closest("[data-dismiss-action]");
+      if (disAct) {
+        const card = document.getElementById(disAct.dataset.dismissAction);
+        if (card) card.remove();
+        return;
+      }
+
+      const followBtn = e.target.closest("[data-followup-opp]");
+      if (followBtn) {
+        const opp = state.opportunities.find(o => o.id === followBtn.dataset.followupOpp);
+        if (opp) {
+          state.tasks.unshift({
+            id: "TK" + (state.tasks.length + 10),
+            title: `48-hr follow-up: ${opp.brand} (${fmtL(opp.proposedValue)})`,
+            owner: opp.owner,
+            campaignId: opp.campaignId,
+            priority: "High",
+            deadline: "2025-04-05",
+            status: "Todo"
+          });
+          saveState();
+          renderAll();
+          showToast(`Task created for ${opp.brand}`, "emerald");
+        }
+        return;
+      }
+
+      const recBtn = e.target.closest("[data-apply-rec]");
+      if (recBtn) {
+        const cid = recBtn.dataset.applyRec;
+        const newStatus = recBtn.dataset.recStatus;
+        const c = state.campaigns.find(x => x.id === cid);
+        if (c) {
+          c.status = newStatus;
+          if (newStatus === "Stopped") c.budget = 0;
+          state.tasks.unshift({
+            id: "TK" + (state.tasks.length + 10),
+            title: `Applied ${newStatus} decision on ${c.id} (${c.name})`,
+            owner: c.owner,
+            campaignId: c.id,
+            priority: "High",
+            deadline: "2025-04-05",
+            status: "Todo"
+          });
+          saveState();
+          renderAll();
+          showToast(`${c.id} updated to ${newStatus} & task logged`, "emerald");
+        }
+        return;
+      }
+
+      const delTask = e.target.closest("[data-delete-task]");
+      if (delTask) {
+        state.tasks = state.tasks.filter(t => t.id !== delTask.dataset.deleteTask);
+        saveState();
+        renderAll();
+        return;
+      }
+
+      const closeModal = e.target.closest("[data-close-modal]");
+      if (closeModal) {
+        document.getElementById(closeModal.dataset.closeModal).classList.add("hidden");
+        return;
+      }
+    });
+
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (t.dataset.toggleTask) {
+        const task = state.tasks.find(x => x.id === t.dataset.toggleTask);
+        if (task) { task.status = t.checked ? "Done" : "Todo"; saveState(); renderAll(); }
+      } else if (t.dataset.campStatus) {
+        const c = state.campaigns.find(x => x.id === t.dataset.campStatus);
+        if (c) { c.status = t.value; saveState(); renderAll(); showToast(`${c.id} status → ${c.status}`); }
+      } else if (t.dataset.campOwner) {
+        const c = state.campaigns.find(x => x.id === t.dataset.campOwner);
+        if (c) { c.owner = t.value; saveState(); renderAll(); }
+      } else if (t.dataset.campBudget) {
+        const c = state.campaigns.find(x => x.id === t.dataset.campBudget);
+        if (c) { c.budget = Math.max(0, Number(t.value) || 0); saveState(); renderAll(); }
+      } else if (t.dataset.oppStage) {
+        const o = state.opportunities.find(x => x.id === t.dataset.oppStage);
+        if (o) {
+          o.stage = t.value;
+          if (o.stage === "partner_confirmed") o.confirmedValue = o.confirmedValue || o.proposedValue;
+          else { o.confirmedValue = 0; o.bankCleared = false; }
+          saveState();
+          renderAll();
+          showToast(`${o.brand} moved to ${o.stage.replace("_", " ")}`, "emerald");
+        }
+      } else if (t.dataset.oppVal) {
+        const o = state.opportunities.find(x => x.id === t.dataset.oppVal);
+        if (o) {
+          const val = Math.max(0, Number(t.value) || 0);
+          o.proposedValue = val;
+          if (o.stage === "partner_confirmed") o.confirmedValue = val;
+          saveState();
+          renderAll();
+        }
+      } else if (t.dataset.oppBank) {
+        const o = state.opportunities.find(x => x.id === t.dataset.oppBank);
+        if (o) {
+          o.bankCleared = t.checked;
+          saveState();
+          renderAll();
+          showToast(`${o.brand} bank receipt ${o.bankCleared ? 'verified ✓' : 'unverified'}`, o.bankCleared ? "emerald" : "amber");
+        }
+      } else if (t.id === "filter-stage" || t.id === "filter-campaign") {
+        renderExecution(computeMetrics());
+      }
+    });
+
+    ["sim-sc02", "sim-sc05", "sim-sc04", "sim-coll"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateSimulator);
+    });
+
+    document.getElementById("btn-toggle-copilot").addEventListener("click", () => {
+      document.getElementById("copilot-panel").classList.toggle("hidden");
+    });
+    document.getElementById("btn-close-copilot").addEventListener("click", () => {
+      document.getElementById("copilot-panel").classList.add("hidden");
+    });
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      state = cloneInitial();
+      saveState();
+      renderAll();
+      showToast("Reset to deduplicated CampusFest 2025 baseline", "amber");
+    });
+
+    document.getElementById("btn-open-task-modal").addEventListener("click", () => {
+      document.getElementById("modal-task").classList.remove("hidden");
+    });
+    document.getElementById("btn-open-opp-modal").addEventListener("click", () => {
+      document.getElementById("modal-opp").classList.remove("hidden");
+    });
+
+    document.getElementById("form-new-task").addEventListener("submit", e => {
+      e.preventDefault();
+      state.tasks.unshift({
+        id: "TK" + (state.tasks.length + 10),
+        title: document.getElementById("task-title").value.trim(),
+        owner: document.getElementById("task-owner").value,
+        campaignId: document.getElementById("task-campaign").value,
+        priority: document.getElementById("task-priority").value,
+        deadline: document.getElementById("task-deadline").value,
+        status: "Todo"
+      });
+      e.target.reset();
+      document.getElementById("modal-task").classList.add("hidden");
+      saveState();
+      renderAll();
+      showToast("Task added!", "emerald");
+    });
+
+    document.getElementById("form-new-opp").addEventListener("submit", e => {
+      e.preventDefault();
+      const cid = document.getElementById("opp-campaign").value;
+      const camp = state.campaigns.find(c => c.id === cid);
+      const stage = document.getElementById("opp-stage").value;
+      const val = Number(document.getElementById("opp-value").value) || 100000;
+      const brand = document.getElementById("opp-brand").value.trim();
+      state.opportunities.unshift({
+        id: "O" + String(state.opportunities.length + 1).padStart(3, "0"),
+        name: brand + " festival partnership",
+        brand,
+        industry: document.getElementById("opp-industry").value,
+        contact: "Brand Lead",
+        campaignId: cid,
+        campaignName: camp ? camp.name : cid,
+        supportType: document.getElementById("opp-type").value,
+        stage,
+        proposedValue: val,
+        confirmedValue: stage === "partner_confirmed" ? val : 0,
+        bankCleared: false,
+        owner: document.getElementById("opp-owner").value,
+        createdAt: "2025-04-04",
+        updatedAt: "2025-04-04",
+        daysInStage: 0
+      });
+      e.target.reset();
+      document.getElementById("modal-opp").classList.add("hidden");
+      saveState();
+      renderAll();
+      showToast(`Added ${brand} to live pipeline!`, "emerald");
+    });
+
+    // ==================== GEMINI LIVE API INTEGRATION ====================
+    const GEMINI_KEY_STORAGE = "campusfest_gemini_api_key";
+    const GEMINI_MODEL_STORAGE = "campusfest_gemini_model";
+    let chatHistory = [];
+
+    function getGeminiConfig() {
+      let key = "", model = "gemini-2.5-flash";
+      try {
+        key = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+        model = localStorage.getItem(GEMINI_MODEL_STORAGE) || "gemini-2.5-flash";
+      } catch (e) {}
+      return { key: key.trim(), model };
+    }
+
+    function updateApiBadge() {
+      const { key, model } = getGeminiConfig();
+      const dot = document.getElementById("api-status-dot");
+      const label = document.getElementById("copilot-mode-label");
+      if (key) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        label.textContent = `Gemini Live (${model}) · Grounded in live data`;
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+        label.textContent = "Local Engine · Add Gemini key for live LLM";
+      }
+    }
+
+    function buildLiveContextPrompt() {
+      const m = computeMetrics();
+      const compactState = {
+        event: state.meta.eventName,
+        targets: state.meta.targets,
+        funnel: {
+          targetBrands: state.meta.totalBrands,
+          positiveReplies: state.meta.positiveReplyBrands,
+          meetingsHeld: state.meta.meetingHeldBrands,
+          qualifiedBrands: state.meta.qualifiedBrands,
+          totalOpportunities: m.totalOpps,
+          confirmedDeals: m.confirmedCount,
+          confirmedCashDeals: m.confirmedCashCount,
+          confirmedInKindDeals: m.confirmedInKindCount,
+          reportedCashINR: m.cashReported,
+          reportedInKindINR: m.inKindReported,
+          verifiedBankClearedCashINR: m.bankClearedCash,
+          verifiedBankClearedCount: m.bankClearedCount,
+          openPipelineDeals: m.openOpps.length,
+          openPipelineValueINR: m.openValue,
+          negotiatingDeals: m.negotiating.length,
+          negotiatingValueINR: m.negValue,
+          weightedProjectedCashINR: Math.round(m.weightedProjectedCash),
+          activeCampaignBudgetINR: m.totalBudget
+        },
+        campaigns: m.campStats.map(c => ({
+          id: c.id, name: c.name, channel: c.channel, owner: c.owner, status: c.status,
+          budgetINR: c.budget, interactions: c.interactions, brandsTouched: c.brandsTouched,
+          qualifiedPct: +c.qualRate.toFixed(1), cashDeals: c.cashDeals, cashValueINR: c.cashValue,
+          openValueINR: c.openValue, winRatePct: +c.winRate.toFixed(1)
+        })),
+        owners: m.ownerStats,
+        topStalledNegotiating: m.negotiating.sort((a, b) => b.proposedValue - a.proposedValue).slice(0, 8).map(o => ({
+          id: o.id, brand: o.brand, campaignId: o.campaignId, owner: o.owner, proposedINR: o.proposedValue, daysInStage: o.daysInStage
+        })),
+        confirmedDealsSummary: state.opportunities.filter(o => o.stage === "partner_confirmed").map(o => ({
+          id: o.id, brand: o.brand, industry: o.industry, campaignId: o.campaignId, supportType: o.supportType,
+          valueINR: o.confirmedValue || o.proposedValue, bankCleared: o.bankCleared, owner: o.owner
+        })),
+        activations: state.activations,
+        openTasks: state.tasks.filter(t => t.status !== "Done"),
+        dataCaveats: [
+          "6 duplicate import-retry rows were deduplicated from Sponsor Dataset.xlsx; latest full-state entity snapshots are used.",
+          "Per Read me: reported confirmed_value_inr is NOT proof of bank receipt. Only deals with bankCleared=true are verified in bank.",
+          "Per Read me: Partner activations (Beardo, Mosaic Mobility, Maple Devices) record observational association, NOT causal attendee uplift.",
+          "Historical campaign spend/CAC and attendee attendance numbers are NOT in Sponsor Dataset.xlsx; campaign budgets shown are strategy allocations."
+        ]
+      };
+
+      return `You are the embedded AI Growth Analyst & Copilot for CampusFest 2025 (Bengaluru, Challenge B: Maximize pre-festival sponsorship cash).
+Answer concisely (3-6 sentences or tight bullets) using ONLY the LIVE JSON APPLICATION STATE below.
+Rules:
+1. Quote exact numbers from the live state (in ₹ Lakhs or ₹ INR). Never fabricate numbers, dates, or records not present in the JSON.
+2. Explicitly distinguish observed dataset facts from strategy assumptions (like planned budgets or weighted projections).
+3. If the user asks something the dataset cannot answer (e.g., actual historical ad spend, causal attendee lift from Beardo, exact bank transfer dates for unverified deals, or external brand info), clearly say what is missing and why the data cannot support that conclusion.
+4. Remember conversation history for follow-up questions.
+5. ONLY when the user asks to take an action OR you recommend a concrete executable step in the app, append ONE final line in this exact format:
+ACTION_JSON:{"type":"stop_sc01"|"stalled_tasks"|"bank_audit_task"|"custom_task","description":"Short human-readable summary of what clicking Confirm will do","taskTitle":"Optional title if custom_task","taskOwner":"Riya Kapoor|Nisha Rao|Meera Iyer|Kabir Shah","campaignId":"SC01..SC06"}
+
+LIVE_APP_STATE_JSON:
+${JSON.stringify(compactState)}`;
+    }
+
+    function formatGeminiReply(rawText) {
+      let action = null;
+      let cleanText = rawText;
+      const actMatch = rawText.match(/ACTION_JSON:\s*(\{[\s\S]*?\})\s*$/);
+      if (actMatch) {
+        try {
+          action = JSON.parse(actMatch[1]);
+          cleanText = rawText.slice(0, actMatch.index).trim();
+        } catch (e) {}
+      }
+      // Escape HTML then convert **bold**, *italic*, and bullet lines safely
+      const escaped = cleanText
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      const lines = escaped.split("\n").map(l => l.trim()).filter(Boolean);
+      let html = "", inList = false;
+      lines.forEach(line => {
+        if (/^[-*•]\s+/.test(line)) {
+          if (!inList) { html += '<ul class="list-disc pl-4 space-y-1">'; inList = true; }
+          html += `<li>${line.replace(/^[-*•]\s+/, "")}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${line}</p>`;
+        }
+      });
+      if (inList) html += "</ul>";
+      return { html: html || "<p>No response generated.</p>", action };
+    }
+
+    async function callGeminiCopilot(userText) {
+      const { key, model } = getGeminiConfig();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const contents = [
+        ...chatHistory.slice(-8),
+        { role: "user", parts: [{ text: userText }] }
+      ];
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: buildLiveContextPrompt() }] },
+          contents,
+          generationConfig: { temperature: 0.25, maxOutputTokens: 700 }
+        })
+      });
+      if (!resp.ok) {
+        const errData = await resp.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      const replyText = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+      if (!replyText) throw new Error("Empty response from Gemini API");
+      chatHistory.push({ role: "user", parts: [{ text: userText }] });
+      chatHistory.push({ role: "model", parts: [{ text: replyText }] });
+      return formatGeminiReply(replyText);
+    }
+
+    let serverProxyReady = false;
+
+    async function checkServerProxy() {
+      if (window.location.protocol !== "https:" && window.location.protocol !== "http:") return;
+      try {
+        const r = await fetch("/api/chat", { method: "GET" });
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.configured) {
+            serverProxyReady = true;
+            const dot = document.getElementById("api-status-dot");
+            const label = document.getElementById("copilot-mode-label");
+            if (!getGeminiConfig().key) {
+              dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+              label.textContent = "Gemini Live (Server) · Grounded in live data";
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function callServerProxyCopilot(userText) {
+      const { model } = getGeminiConfig();
+      const contents = [
+        ...chatHistory.slice(-8),
+        { role: "user", parts: [{ text: userText }] }
+      ];
+      const resp = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemPrompt: buildLiveContextPrompt(),
+          contents,
+          model: model || "gemini-2.5-flash"
+        })
+      });
+      if (!resp.ok) {
+        const errData = await resp.json().catch(() => ({}));
+        throw new Error(errData.error || `HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      if (!data.replyText) throw new Error("Empty response from server proxy");
+      chatHistory.push({ role: "user", parts: [{ text: userText }] });
+      chatHistory.push({ role: "model", parts: [{ text: data.replyText }] });
+      return formatGeminiReply(data.replyText);
+    }
+
+    async function handleCopilotMessage(text) {
+      addChatMessage("user", text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"));
+      const { key } = getGeminiConfig();
+      const useProxy = !key && serverProxyReady;
+      if (!key && !useProxy) {
+        const res = analyzeQuery(text);
+        addChatMessage("assistant", res.html, res.action);
+        return;
+      }
+      const stream = document.getElementById("copilot-messages");
+      const loader = document.createElement("div");
+      loader.className = "flex justify-start";
+      loader.innerHTML = `<div class="rounded-2xl rounded-bl-sm bg-slate-100 text-slate-500 px-3.5 py-2 text-xs italic">Analyzing live campaign state with Gemini...</div>`;
+      stream.appendChild(loader);
+      stream.scrollTop = stream.scrollHeight;
+      try {
+        const res = key ? await callGeminiCopilot(text) : await callServerProxyCopilot(text);
+        loader.remove();
+        addChatMessage("assistant", res.html, res.action);
+      } catch (err) {
+        loader.remove();
+        const fallback = analyzeQuery(text);
+        addChatMessage(
+          "assistant",
+          `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1">⚠ Gemini API error (${err.message}). Showing local live-data engine answer instead:</p>${fallback.html}`,
+          fallback.action
+        );
+      }
+    }
+
+    document.getElementById("btn-api-key").addEventListener("click", () => {
+      const { key, model } = getGeminiConfig();
+      document.getElementById("input-gemini-key").value = key;
+      document.getElementById("input-gemini-model").value = model;
+      document.getElementById("modal-api-key").classList.remove("hidden");
+    });
+
+    document.getElementById("form-api-key").addEventListener("submit", e => {
+      e.preventDefault();
+      const key = document.getElementById("input-gemini-key").value.trim();
+      const model = document.getElementById("input-gemini-model").value;
+      try {
+        localStorage.setItem(GEMINI_KEY_STORAGE, key);
+        localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+      } catch (err) {}
+      document.getElementById("modal-api-key").classList.add("hidden");
+      updateApiBadge();
+      showToast(key ? `Gemini Live connected (${model})` : "Switched to Local Engine", "emerald");
+    });
+
+    document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+      try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (err) {}
+      document.getElementById("input-gemini-key").value = "";
+      document.getElementById("modal-api-key").classList.add("hidden");
+      chatHistory = [];
+      updateApiBadge();
+      showToast("Gemini API key cleared — using Local Engine", "amber");
+    });
+
+    document.getElementById("copilot-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("copilot-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleCopilotMessage(text);
+    });
+
+    // Initial boot
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.innerWidth < 1280) {
+        document.getElementById("copilot-panel").classList.add("hidden");
+      }
+      updateApiBadge();
+      checkServerProxy();
+      renderAll();
+      addChatMessage(
+        "assistant",
+        `<p><strong>Growth Analyst Ready.</strong> I'm connected directly to the live deduplicated CampusFest 2025 dataset (<strong>180 brands, 58 opportunities, 6 campaigns</strong>).</p>
+         <p>Key alert: <strong>₹20.00L cash</strong> is reported confirmed, but <strong>₹0 is verified in bank</strong> and <strong>SC01</strong> burned 507 touches for ₹0. Ask me anything or click a quick prompt above.</p>`
+      );
+    });
+  </script>
+</body>
+</html>
